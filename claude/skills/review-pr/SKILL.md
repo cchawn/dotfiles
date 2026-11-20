@@ -187,6 +187,13 @@ The verdict is a recommendation. Submitting the review, and with what state, is 
 
 - Write in my voice: short, direct, no hedging. Read `examples/<login>.md` beside this file, where `<login>` is `gh api user --jq .login`. If it's missing, read a few of my review comments on others' PRs and offer to write the file.
 - Each comment states the problem and its consequence, and links the evidence: a doc, an ADR, a related PR or a source line.
+- Write for an author who hasn't seen your investigation. They should know what's wrong and what to change without opening another file first.
+  - One point per sentence. Two or more problems or changes go in a numbered or bulleted list, one per line.
+  - Name what you mean: the function, file or quoted code. Never "the first", "the second", "this one" or "that one" unless the thing is named in the same sentence.
+  - Say the consequence in terms the author would notice (the page loads slower, the link is blocked), not only the mechanism.
+  - End with the change you want, as a direct ask ("Can we …?", "Please remove …"). If the comment only reports a fact, add what to do about it.
+  - Plain, literal words. No idioms, and no terms the author has to decode ("wire types", "domain-wide", "canonical").
+- Before posting, compare each draft with the before/after pairs in the examples file and rewrite any that read like a "before".
 - Start every comment, reply and review body with `🤖 ` so readers can tell it was drafted by Claude. If I rewrite one myself and drop the tag, don't add it back.
 - Tier emojis are for the chat report only, not the comments.
 - Write a bare `@name` only for a real login I'd want to notify.
