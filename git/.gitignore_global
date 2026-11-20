@@ -18,6 +18,8 @@
 .claude/settings.local.json
 .claude/worktrees
 .claude/scheduled_tasks.lock
+.pi/review/
+.pi/subagents/
 
 # log files
 *.*log
@@ -30,3 +32,5 @@
 
 # keep these files
 !/**/.keep
+
+**/.claude/settings.local.json
