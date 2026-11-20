@@ -6,6 +6,7 @@ deno = "latest"
 "npm:@devcontainers/cli" = "latest"
 "npm:@sentry/cli" = "latest"
 gh = "latest"
+go = "1.26.7"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "python", "ruby", "java"]
