@@ -51,7 +51,9 @@ gh pr view <n> --json title,body,author,baseRefName,headRefName,headRefOid,files
 gh pr diff <n> > "<scratchpad>/pr-<n>.diff"
 ```
 
-Read every review, inline thread and issue comment. GraphQL `reviewThreads` gives resolved and outdated state. Find the Jira key in the title, branch, body or commits, and read the ticket with the Jira ticket tool, including its parent, links and comments. If the PR is stacked (its base isn't the default branch), review only its own diff.
+Past GitHub's 20,000-line limit `gh pr diff` fails; in step 2's worktree, save it with `git diff "origin/<baseRefName>...pr/<n>"` instead, and count the lines either way.
+
+Read every review, inline thread and issue comment. GraphQL `reviewThreads` gives resolved and outdated state. Find the Jira key in the title, branch, body or commits, and read the ticket with the Jira ticket tool, including its parent, links and comments. If the PR is stacked (its base isn't the default branch), review only its own diff, and follow [stacks.md](stacks.md) to judge it as part of the stack. If a review or inline thread on the PR is already mine, follow [re-review.md](re-review.md) before forming any finding.
 
 **2. Check out the PR head.**
 
@@ -94,9 +96,9 @@ Note each ADR or doc the PR follows, contradicts or should cite, and each doc th
 
 **6. Compare the ticket, description and code.** Flag code the ticket didn't ask for, ticket scope the code doesn't cover, and description claims the diff doesn't back up. Scope the description defers to a later PR is fine.
 
-**7. Verify every candidate finding.** First review the diff yourself against [review-checklist.md](review-checklist.md). Then wait for the automated reviewer and add its findings to yours as candidates, not conclusions. If it failed or isn't configured, say so in the report and carry on. For each candidate:
+**7. Verify every candidate finding.** Read the whole diff in order, in chunks, against [review-checklist.md](review-checklist.md): never sample it, stop early, or judge it from a grep. Report "Read all N diff lines"; if you can't read every line, give no verdict and say what went unread. Apply every lens listed in `local/config.md` whose paths match the diff, per [lenses.md](lenses.md), and [bot-prs.md](bot-prs.md) when the author is a bot. Then wait for the automated reviewer and add its findings to yours as candidates, not conclusions. If it failed or isn't configured, say so in the report and carry on. For each candidate:
 
-- Search the repo for an existing implementation, and cite its path if you suggest reusing it.
+- Search the repo for an existing implementation, and cite its path if you suggest reusing it. Call something a convention only after counting: three or more files is "the convention (N files)"; one or two is "a couple of files do X".
 - Grep after the change for callers the PR may have orphaned.
 - Check an API's behaviour in its source, docs or pinned version, not in how callers use it.
 - Mentally break the code and see whether the tests fail.

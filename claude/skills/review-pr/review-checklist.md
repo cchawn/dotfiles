@@ -17,7 +17,7 @@
 
    **Blocking:** a guard weakened to get CI green: a lint rule, an assertion, a gate or a quarantined test.
 3. **Fail loudly.** A missing required config value, env var or file is an error, not a quiet skip (watch for empty strings). No fallbacks that hide missing data. A test that can't fail is a bug: constant assertions, assertions before async work settles, loops over a collection that may be empty, a name that doesn't match the assertions. The exception is a performance shortcut such as a cache, which must fail to the slow, correct path, never to a stale result.
-4. **Test behaviour.** Tests go through the public surface, against real dependencies or stand-ins checked against the real service's source or docs, not mocks of the code under test. No fixed sleeps. Each way a command or handler can end has a test, including refusals before the network.
+4. **Test behaviour.** Tests go through the public surface, against real dependencies or stand-ins checked against the real service's source or docs, not mocks of the code under test. No fixed sleeps. Each way a command or handler can end has a test, including refusals before the network. Compare the test diff's deleted, loosened or rewritten assertions with the code diff: one changed to match the current output is a finding, because the suite now accepts what it rejected.
 5. **Stay in scope.** Every hunk matches the stated purpose. Lockfile churn is explained by a manifest change. No stale-branch commits, search-and-replace overreach or leftover toggles. Bot and dependency PRs change only manifests and lockfiles. Name another team's area when the PR touches it. For AI-authored PRs, flag fixes outside the task.
 
    **Blocking:** destructive accidental diffs: deleted ownership entries, conflict markers, reverted lockfile entries.
@@ -40,6 +40,12 @@
 11. **Patched dependencies.** Bumping a package with a local patch (`patches/`, `patchedDependencies`, patch-package) needs three answers: the patch still applies to the new release, its behaviour still happens on the new version, and it's still needed (find the PR that added it with `git log --follow`, and check whether upstream now covers it).
 
     **Blocking:** a re-keyed patch with no evidence that its behaviour still works.
+12. **Published contracts and rolling deploys.** A schema, enum, event, API shape, reusable-workflow input or config value read by something deployed separately means old and new versions run side by side. Ask for the additive two-step version: write the wider form first, remove the old one only after every reader has deployed.
+
+    **Blocking:** a dropped or renamed field, a field made required, an enum value written in the same PR that adds it, or a tighter input rule that needs both sides to deploy at once.
+13. **Harness files.** `AGENTS.md`, `CLAUDE.md`, `.claude/**` (skills, agents, language guides) and `.github/review-context.md`. A change here decides what every later review and agent run treats as correct, and no test guards it. State the delta: what a future review or author will do differently, and whether the PR says so. Grep the docs for rules the edit makes untrue.
+
+    **Blocking:** an edit that weakens a check, flips a risk classification or rewrites a documented invariant without saying so.
 
 ## Don't flag
 
@@ -49,4 +55,5 @@
 - Pre-existing debt the PR only touches.
 - Small drive-by fixes the description calls out.
 - Anything already raised in the PR.
+- A rule the repo's own CI already enforces: cite the red check instead of repeating it.
 - Anything the code contradicts.

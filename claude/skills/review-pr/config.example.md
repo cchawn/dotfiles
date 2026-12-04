@@ -13,3 +13,4 @@ Copy this file to `local/config.md` beside `SKILL.md` and fill it in. `local/` i
   - Slack search: `mcp__<server>__<tool>`
   - Enterprise search, which also covers Slack: `mcp__<server>__<tool>`, with `<how to filter to Slack>`
   - Cross-repo code search: `mcp__<server>__<tool>`
+- **Lenses:** one line per lens in `local/lenses/`, with the paths it covers, e.g. `github-actions — .github/workflows/**, action.yml, .github/actions/**`. Leave blank to review with the base checklist only.
